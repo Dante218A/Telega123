@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { PlaneIcon } from "../icons.jsx";
+import { ChatIcon } from "../icons.jsx";
 
 export default function Login({ initial = "", onSubmit }) {
   const [value, setValue] = useState(initial);
@@ -13,7 +13,7 @@ export default function Login({ initial = "", onSubmit }) {
   return (
     <div className="login">
       <form className="login-card" autoComplete="off" onSubmit={submit}>
-        <div className="login-logo" aria-hidden="true"><PlaneIcon /></div>
+        <div className="login-logo" aria-hidden="true"><ChatIcon /></div>
         <h1>Telega123</h1>
         <p className="login-sub">Один загальний чат для всіх. Як вас називати?</p>
         <input
