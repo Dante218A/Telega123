@@ -17,7 +17,7 @@
 React 19 + Vite, Firebase Realtime Database. Сайт публікується автоматично при кожному push у `main`:
 
 - Vercel: <https://chatfriends.vercel.app/>
-- GitHub Pages (GitHub Actions, `.github/workflows/deploy.yml`): <https://dante218a.github.io/Telega123/>
+- GitHub Pages (GitHub Actions, `.github/workflows/deploy.yml`): <https://dante218a.github.io/ChatFriends/>
 
 ## Файли
 
