@@ -14,9 +14,10 @@
 
 ## Технології
 
-React 19 + Vite, Firebase Realtime Database. Сайт публікується на GitHub Pages автоматично
-при кожному push у `main` (GitHub Actions, `.github/workflows/deploy.yml`):
-<https://dante218a.github.io/Telega123/>
+React 19 + Vite, Firebase Realtime Database. Сайт публікується автоматично при кожному push у `main`:
+
+- Vercel: <https://telega123-two.vercel.app/>
+- GitHub Pages (GitHub Actions, `.github/workflows/deploy.yml`): <https://dante218a.github.io/Telega123/>
 
 ## Файли
 
