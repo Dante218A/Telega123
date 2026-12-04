@@ -1,0 +1,30 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": true,
+        "messages": {
+          ".indexOn": ["ts"],
+          "$msgId": {
+            ".write": "!data.exists()",
+            ".validate": "newData.hasChildren(['uid', 'nick', 'text', 'ts'])",
+            "uid":  { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 64" },
+            "nick": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 32" },
+            "text": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 4000" },
+            "ts":   { ".validate": "newData.val() === now" },
+            "$other": { ".validate": false }
+          }
+        },
+        "reads": {
+          "$uid": {
+            ".write": true,
+            ".validate": "newData.hasChildren(['nick', 'ts'])",
+            "nick": { ".validate": "newData.isString() && newData.val().length <= 32" },
+            "ts":   { ".validate": "newData.isNumber() && newData.val() <= now" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    }
+  }
+}
