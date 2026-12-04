@@ -14,7 +14,7 @@ export default function Login({ initial = "", onSubmit }) {
     <div className="login">
       <form className="login-card" autoComplete="off" onSubmit={submit}>
         <div className="login-logo" aria-hidden="true"><ChatIcon /></div>
-        <h1>Telega123</h1>
+        <h1>ChatFriends</h1>
         <p className="login-sub">Один загальний чат для всіх. Як вас називати?</p>
         <input
           type="text"

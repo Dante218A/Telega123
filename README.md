@@ -1,4 +1,4 @@
-# Telega123
+# ChatFriends
 
 Простий груповий чат у стилі Telegram: один загальний чат «всі з усіма», без каналів і новин.
 Повідомлення зберігаються у Firebase Realtime Database.
@@ -16,7 +16,7 @@
 
 React 19 + Vite, Firebase Realtime Database. Сайт публікується автоматично при кожному push у `main`:
 
-- Vercel: <https://telega123-two.vercel.app/>
+- Vercel: <https://chatfriends.vercel.app/>
 - GitHub Pages (GitHub Actions, `.github/workflows/deploy.yml`): <https://dante218a.github.io/Telega123/>
 
 ## Файли

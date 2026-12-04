@@ -101,7 +101,7 @@ export default function Chat({ uid, nick, hidden, onChangeNick }) {
   }, [messages, myRead, uid]);
 
   useEffect(() => {
-    document.title = unread ? `(${unread}) Telega123` : "Telega123 — загальний чат";
+    document.title = unread ? `(${unread}) ChatFriends` : "ChatFriends — загальний чат";
   }, [unread]);
 
   // Інші учасники й час, до якого вони дочитали
@@ -140,7 +140,7 @@ export default function Chat({ uid, nick, hidden, onChangeNick }) {
   return (
     <div className="app" hidden={hidden}>
       <header className="topbar">
-        <div className="chat-avatar" aria-hidden="true">T</div>
+        <div className="chat-avatar" aria-hidden="true">C</div>
         <div className="chat-title">
           <div className="chat-name">Загальний чат</div>
           <div className="chat-sub">
