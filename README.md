@@ -12,25 +12,40 @@
 - світла й темна тема (за налаштуваннями системи), адаптивно для телефону;
 - Enter — надіслати, Shift+Enter — новий рядок.
 
+## Технології
+
+React 19 + Vite, Firebase Realtime Database. Сайт публікується на GitHub Pages автоматично
+при кожному push у `main` (GitHub Actions, `.github/workflows/deploy.yml`):
+<https://dante218a.github.io/Telega123/>
+
 ## Файли
 
 | Файл | Що це |
 |---|---|
-| `index.html` | розмітка сторінки |
-| `style.css` | оформлення |
-| `app.js` | логіка чату й підключення до Firebase |
+| `index.html` | точка входу Vite |
+| `src/main.jsx`, `src/App.jsx` | запуск застосунку, вибір екрана (вхід / чат) |
+| `src/components/` | `Login`, `Chat`, `Message`, `Composer` |
+| `src/useChat.js` | хук: підписка на повідомлення й позначки «прочитано», надсилання |
+| `src/firebase.js` | конфігурація Firebase |
+| `src/style.css` | оформлення |
 | `database.rules.json` | правила безпеки Realtime Database |
 
 ## Запуск локально
 
-Сайт статичний, збірка не потрібна, але його треба відкривати через веб-сервер (не подвійним кліком по файлу):
+Потрібен Node.js.
 
 ```powershell
-python -m http.server 8000
+npm install
 ```
 
-Потім відкрийте <http://localhost:8000>.
-Для перевірок є окрема кімната, щоб не засмічувати основний чат: <http://localhost:8000/?room=test>.
+```powershell
+npm run dev
+```
+
+Відкрийте адресу, яку покаже Vite (зазвичай <http://localhost:5173>).
+Для перевірок є окрема кімната, щоб не засмічувати основний чат: `?room=test`.
+
+Збірка для продакшну: `npm run build` (результат у `dist/`).
 
 ## Налаштування Firebase
 
