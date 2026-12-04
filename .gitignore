@@ -28,3 +28,6 @@ Desktop.ini
 
 # Збірка
 dist/
+
+.vercel
+.env*
