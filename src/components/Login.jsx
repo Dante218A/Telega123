@@ -1,33 +1,36 @@
-import { useState } from "react";
-import { ChatIcon } from "../icons.jsx";
+import { ChatIcon, GithubLogo, GoogleLogo } from "../icons.jsx";
 
-export default function Login({ initial = "", onSubmit }) {
-  const [value, setValue] = useState(initial);
+const FEATURES = [
+  ["💬", "Один чат для всієї компанії"],
+  ["😂", "Реакції та відповіді на повідомлення"],
+  ["🟢", "Видно, хто онлайн і хто друкує"],
+];
 
-  const submit = (e) => {
-    e.preventDefault();
-    const v = value.trim().replace(/\s+/g, " ").slice(0, 32);
-    if (v) onSubmit(v);
-  };
-
+export default function Login({ onSignIn, busy, error }) {
   return (
     <div className="login">
-      <form className="login-card" autoComplete="off" onSubmit={submit}>
+      <div className="aurora" aria-hidden="true"><span /><span /><span /></div>
+      <div className="login-card glass">
         <div className="login-logo" aria-hidden="true"><ChatIcon /></div>
         <h1>ChatFriends</h1>
-        <p className="login-sub">Один загальний чат для всіх. Як вас називати?</p>
-        <input
-          type="text"
-          maxLength={32}
-          placeholder="Ваш нікнейм"
-          required
-          autoFocus
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          onFocus={(e) => e.target.select()}
-        />
-        <button type="submit">Увійти в чат</button>
-      </form>
+        <p className="login-sub">Затишний чат для друзів. Увійдіть, щоб приєднатися до розмови.</p>
+
+        <ul className="login-features">
+          {FEATURES.map(([e, t]) => <li key={t}><span>{e}</span>{t}</li>)}
+        </ul>
+
+        <div className="login-buttons">
+          <button className="btn btn-google" disabled={busy} onClick={() => onSignIn("google")}>
+            <GoogleLogo /> Увійти через Google
+          </button>
+          <button className="btn btn-github" disabled={busy} onClick={() => onSignIn("github")}>
+            <GithubLogo /> Увійти через GitHub
+          </button>
+        </div>
+
+        {error && <p className="login-error" role="alert">{error}</p>}
+        <p className="login-note">Ми бачимо лише ваше ім'я та фото профілю. Пароль ми не отримуємо.</p>
+      </div>
     </div>
   );
 }

@@ -5,12 +5,13 @@
 
 ## Можливості
 
-- вхід за нікнеймом (без пароля), нікнейм можна змінити кнопкою у шапці;
-- уся історія переписки з датами й часом надсилання;
-- статуси: 🕓 надсилається → ✓ надіслано → ✓✓ прочитано (наведіть на галочки, щоб побачити, хто прочитав);
-- роздільник «Непрочитані повідомлення» і лічильник нових повідомлень;
-- світла й темна тема (за налаштуваннями системи), адаптивно для телефону;
-- Enter — надіслати, Shift+Enter — новий рядок.
+- вхід через **Google** або **GitHub** (Firebase Authentication), аватарки з профілю;
+- уся історія переписки з датами й часом, статуси 🕓 → ✓ → ✓✓ (хто прочитав — у підказці);
+- **реакції** 👍❤️😂😮😢🔥 (подвійний клік по повідомленню — ❤️), **відповіді** з цитатою;
+- видно, **хто онлайн** і **хто друкує**;
+- панель емодзі, повідомлення лише з емодзі показуються великими, 🎉 запускає конфетті;
+- звук нового повідомлення (можна вимкнути), світла й темна тема;
+- роздільник «Непрочитані повідомлення», адаптивний дизайн для телефону.
 
 ## Технології
 
@@ -50,17 +51,22 @@ npm run dev
 
 ## Налаштування Firebase
 
-1. Firebase Console → **Realtime Database** → вкладка **Rules**.
-2. Вставте вміст `database.rules.json` і натисніть **Publish**.
+1. **Authentication → Sign-in method**: увімкнути **Google**; для **GitHub** створити OAuth App
+   (GitHub → Settings → Developer settings → OAuth Apps) з callback URL
+   `https://prtoject-218.firebaseapp.com/__/auth/handler` і вставити Client ID / Secret у Firebase.
+2. **Authentication → Settings → Authorized domains**: додати `chatfriends.vercel.app` і `dante218a.github.io`.
+3. **Realtime Database → Rules**: вставити вміст `database.rules.json` і натиснути **Publish**.
 
 Структура даних:
 
 ```
 rooms/
   main/
-    messages/{id}: { uid, nick, text, ts }
-    reads/{uid}:   { nick, ts }   // час останнього прочитаного повідомлення
+    messages/{id}:  { uid, nick, text, ts, photo?, replyTo? { key, nick, text } }
+    reads/{uid}:    { nick, ts }        // час останнього прочитаного повідомлення
+    reactions/{id}/{like|love|lol|wow|sad|fire}/{uid}: nick
+    online/{uid}:   { nick, photo }     // зникає при відключенні
+    typing/{uid}:   { nick, ts }
 ```
 
-> Вхід без пароля: будь-хто може назватися будь-яким ніком. Для справжніх облікових записів
-> пізніше можна підключити Firebase Authentication.
+> Писати можна лише після входу і лише від свого імені (правила перевіряють `auth.uid`).

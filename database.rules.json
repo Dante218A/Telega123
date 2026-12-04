@@ -2,26 +2,63 @@
   "rules": {
     "rooms": {
       "$room": {
-        ".read": true,
+        ".read": "auth != null",
         "messages": {
           ".indexOn": ["ts"],
           "$msgId": {
-            ".write": "!data.exists()",
-            ".validate": "newData.hasChildren(['uid', 'nick', 'text', 'ts'])",
-            "uid":  { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 64" },
-            "nick": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 32" },
-            "text": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 4000" },
-            "ts":   { ".validate": "newData.val() === now" },
+            ".write": "auth != null && !data.exists()",
+            ".validate": "newData.hasChildren(['uid', 'nick', 'text', 'ts']) && newData.child('uid').val() === auth.uid",
+            "uid":   { ".validate": "newData.isString()" },
+            "nick":  { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 32" },
+            "text":  { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 4000" },
+            "ts":    { ".validate": "newData.val() === now" },
+            "photo": { ".validate": "newData.isString() && newData.val().length <= 500" },
+            "replyTo": {
+              ".validate": "newData.hasChildren(['key', 'nick', 'text'])",
+              "key":  { ".validate": "newData.isString() && newData.val().length <= 64" },
+              "nick": { ".validate": "newData.isString() && newData.val().length <= 32" },
+              "text": { ".validate": "newData.isString() && newData.val().length <= 140" },
+              "$other": { ".validate": false }
+            },
             "$other": { ".validate": false }
           }
         },
         "reads": {
           "$uid": {
-            ".write": true,
+            ".write": "auth != null && auth.uid === $uid",
             ".validate": "newData.hasChildren(['nick', 'ts'])",
             "nick": { ".validate": "newData.isString() && newData.val().length <= 32" },
             "ts":   { ".validate": "newData.isNumber() && newData.val() <= now" },
             "$other": { ".validate": false }
+          }
+        },
+        "online": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.hasChildren(['nick'])",
+            "nick":  { ".validate": "newData.isString() && newData.val().length <= 32" },
+            "photo": { ".validate": "newData.isString() && newData.val().length <= 500" },
+            "$other": { ".validate": false }
+          }
+        },
+        "typing": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.hasChildren(['nick', 'ts'])",
+            "nick": { ".validate": "newData.isString() && newData.val().length <= 32" },
+            "ts":   { ".validate": "newData.val() === now" },
+            "$other": { ".validate": false }
+          }
+        },
+        "reactions": {
+          "$msgId": {
+            "$emoji": {
+              ".validate": "$emoji === 'like' || $emoji === 'love' || $emoji === 'lol' || $emoji === 'wow' || $emoji === 'sad' || $emoji === 'fire'",
+              "$uid": {
+                ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($room).child('messages').child($msgId).exists()",
+                ".validate": "newData.isString() && newData.val().length <= 32"
+              }
+            }
           }
         }
       }

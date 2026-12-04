@@ -50,3 +50,26 @@ export function splitLinks(text) {
   if (last < text.length) parts.push({ text: text.slice(last) });
   return parts;
 }
+
+// Реакції: ключ у базі -> емодзі (ключі латиницею, бо Firebase не любить спецсимволи в ключах)
+export const REACTIONS = [
+  ["like", "👍"], ["love", "❤️"], ["lol", "😂"], ["wow", "😮"], ["sad", "😢"], ["fire", "🔥"],
+];
+export const REACTION_EMOJI = Object.fromEntries(REACTIONS);
+
+export const EMOJI_PICKER = [
+  "😀", "😂", "🤣", "😊", "😍", "🥰", "😎", "🤩", "😜", "🤔", "😴", "🥲",
+  "😢", "😡", "🤯", "🥳", "😇", "🤗", "🙃", "😏", "👍", "👎", "👏", "🙌",
+  "🙏", "💪", "🤝", "👋", "✌️", "🤞", "❤️", "🧡", "💛", "💚", "💙", "💜",
+  "🔥", "✨", "🎉", "🎁", "🍕", "🍔", "☕", "🍻", "⚽", "🎮", "🎵", "🚀",
+];
+
+// Повідомлення лише з емодзі (до 3 шт.) показуємо великими
+const EMOJI_ONLY_RE = /^(?:\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}|\p{Emoji_Modifier})*\s*){1,3}$/u;
+export const isEmojiOnly = (text) => EMOJI_ONLY_RE.test(text.trim());
+
+export function initials(name) {
+  const parts = String(name || "?").trim().split(/\s+/).filter(Boolean);
+  const s = parts.length > 1 ? parts[0][0] + parts[1][0] : (parts[0] || "?").slice(0, 2);
+  return s.toUpperCase();
+}

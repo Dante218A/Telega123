@@ -1,5 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { getAnalytics, isSupported } from "firebase/analytics";
+import { getAuth, GithubAuthProvider, GoogleAuthProvider } from "firebase/auth";
 import { getDatabase, ref } from "firebase/database";
 
 // Конфігурація веб-застосунку Firebase. Ці ключі публічні за задумом Firebase:
@@ -19,11 +20,25 @@ const app = initializeApp(firebaseConfig);
 isSupported().then((ok) => ok && getAnalytics(app)).catch(() => {});
 
 export const db = getDatabase(app);
+export const auth = getAuth(app);
+auth.languageCode = "uk";
+
+export const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: "select_account" });
+export const githubProvider = new GithubAuthProvider();
 
 // Кімната: за замовчуванням "main"; ?room=test — окрема кімната для перевірок
 export const ROOM =
   (new URLSearchParams(location.search).get("room") || "main").replace(/[^\w-]/g, "").slice(0, 40) || "main";
 
-export const messagesRef = ref(db, `rooms/${ROOM}/messages`);
-export const readsRef = ref(db, `rooms/${ROOM}/reads`);
-export const readRefOf = (uid) => ref(db, `rooms/${ROOM}/reads/${uid}`);
+const base = `rooms/${ROOM}`;
+export const messagesRef = ref(db, `${base}/messages`);
+export const readsRef = ref(db, `${base}/reads`);
+export const reactionsRef = ref(db, `${base}/reactions`);
+export const typingRef = ref(db, `${base}/typing`);
+export const onlineRef = ref(db, `${base}/online`);
+export const readRefOf = (uid) => ref(db, `${base}/reads/${uid}`);
+export const typingRefOf = (uid) => ref(db, `${base}/typing/${uid}`);
+export const onlineRefOf = (uid) => ref(db, `${base}/online/${uid}`);
+export const reactionRefOf = (msgKey, emojiId, uid) => ref(db, `${base}/reactions/${msgKey}/${emojiId}/${uid}`);
+export const connectedRef = ref(db, ".info/connected");
